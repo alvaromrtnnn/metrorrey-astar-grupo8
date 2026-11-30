@@ -244,17 +244,6 @@ def buscar(origen, destino, t0, dia, penal_transbordo=0.0, accesible=False, lluv
 
 
 # 6. Convertir el camino de estados en algo legible para la interfaz
-def _camino(final, padre):
-    """Sigue los 'padre' hacia atras y devuelve [(estado, hora), ...] desde la salida."""
-    camino, estado = [], final
-    while estado is not None:
-        anterior, hora = padre[estado]
-        camino.append((estado, hora))
-        estado = anterior
-    camino.reverse()
-    return camino
-
-
 def _agrupar_pasos(camino):
     """Junta estados seguidos en pasos: 'tren' (varias paradas seguidas) y 'transbordo'."""
     pasos, i = [], 0
