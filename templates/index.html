@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+ <meta charset="utf-8">
+ <title>Metrorrey · Planificador de rutas (A*)</title>
+ <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+ <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+ <div id="mapa"></div>
+
+ <!-- Panel: formulario y resultado -->
+ <aside id="panel">
+  <h1><span class="logo">m</span> Metrorrey <small>Rutas con A*</small></h1>
+
+  <form method="get">
+   <label>Origen
+    <select name="origen">
+     {% for e in estaciones %}<option {{ 'selected' if p.get('origen') == e }}>{{ e }}</option>{% endfor %}
+    </select>
+   </label>
+   <label>Destino
+    <select name="destino">
+     {% for e in estaciones %}<option {{ 'selected' if p.get('destino') == e }}>{{ e }}</option>{% endfor %}
+    </select>
+   </label>
+   <label>Fecha <input type="date" name="fecha" value="{{ p.get('fecha') or hoy }}"></label>
+   <label>Hora <input type="time" name="hora" value="{{ p.get('hora') or '08:00' }}"></label>
+   <label class="casilla"><input type="checkbox" name="pocos" {{ 'checked' if p.get('pocos') }}> Evitar transbordos</label>
+   <label class="casilla"><input type="checkbox" name="accesible" {{ 'checked' if p.get('accesible') }}> ♿ Ruta accesible</label>
+   <label>Lluvia ☔
+    <select name="lluvia">
+     {% for valor, texto in [('auto', 'Automática (tiempo real)'), ('si', 'Sí, llueve'), ('no', 'No llueve')] %}
+     <option value="{{ valor }}" {{ 'selected' if p.get('lluvia', 'auto') == valor }}>{{ texto }}</option>
+     {% endfor %}
+    </select>
+   </label>
+   <button>Buscar viaje</button>
+  </form>
+
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  {% if r or error %}<p><a href="{{ url_for('index') }}">← Ver toda la red</a></p>{% endif %}
+
+  {% if r %}
+   <div class="resumen">
+    <div>Duración<strong>{{ r.duracion|round|int }} min</strong></div>
+    <div>Llegada<strong>{{ r.llegada|hhmm }}</strong></div>
+    <div>Transbordos<strong>{{ r.transbordos }}</strong></div>
+   </div>
+   <p class="pequeno">Nodos explorados: {{ r.expandidos }} · Espera inicial: {{ r.espera_inicial|round|int }} min</p>
+   {% if r.extremos_sin_ascensor %}<div class="aviso">♿ Sin ascensor registrado en: {{ r.extremos_sin_ascensor|join(', ') }}</div>{% endif %}
+   {% if r.lluvia %}<div class="aviso">☔ Ruta calculada con lluvia</div>{% endif %}
+
+   {% for x in r.pasos %}
+    {% if x.tipo == 'transbordo' %}
+     <div class="transbordo">↔ Transbordo en {{ x.estacion }}: L{{ x.de }} → L{{ x.a }} ({{ x.minutos|round|int }} min)</div>
+    {% else %}
+     <div class="tramo" style="border-color: {{ lineas[x.linea].color }}">
+      <h3>Línea {{ x.linea }} · hacia {{ x.sentido }} <small>{{ x.sale|hhmm }} → {{ x.llega|hhmm }}</small></h3>
+      <ol>
+       {% for n in x.paradas %}
+        <li>{{ n }}{% if x.ascensor[loop.index0] %} ♿{% endif %}{% if x.subterranea[loop.index0] %} <small>(subterránea)</small>{% endif %}</li>
+       {% endfor %}
+      </ol>
+     </div>
+    {% endif %}
+   {% endfor %}
+  {% endif %}
+ </aside>
+
+ <!-- Tiempo actual -->
+ <div id="clima">
+  {% if tiempo.ok %}
+   {{ tiempo.icono }} <strong>{{ tiempo.temperatura }}°C</strong> {{ tiempo.descripcion }} (Monterrey)<br>
+   <small>💧 {{ tiempo.humedad }}% · 💨 {{ tiempo.viento }} km/h · 🌧️ {{ tiempo.precipitacion }} mm</small>
+  {% else %}
+   🌐 Sin datos del tiempo
+  {% endif %}
+ </div>
+
+ <script>
+  const RED  = {{ red|tojson }};      // las 3 lineas completas
+  const RUTA = {{ trazos|tojson }};   // solo los tramos de la ruta buscada
+ </script>
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+ <script src="{{ url_for('static', filename='mapa.js') }}"></script>
+</body>
+</html>

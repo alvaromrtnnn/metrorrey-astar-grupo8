@@ -1,0 +1,32 @@
+/* Colores */
+:root { --azul: #003A70; --rojo: #E30613; --gris: #666; }
+
+/* El mapa ocupa toda la ventana */
+html, body { height: 100%; margin: 0; font-family: system-ui, sans-serif; color: #1b1b1b; }
+#mapa { position: fixed; inset: 0; }
+
+/* Panel izquierdo y tarjeta del tiempo, flotando encima del mapa */
+#panel, #clima { position: absolute; top: 14px; z-index: 1000; background: white; padding: 16px; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+#panel { left: 14px; width: 350px; max-height: calc(100% - 28px); overflow-y: auto; scrollbar-width: none; }
+#clima { right: 14px; display: flex; align-items: center; gap: 14px; padding: 12px 18px; color: white; background: linear-gradient(135deg, #4a90d9, #7fc4f5); }
+#clima small { color: white; }
+h1 { margin: 0 0 12px; font-size: 1.2rem; color: var(--azul); }
+.logo { background: var(--rojo); color: white; padding: 2px 9px; border-radius: 6px; }
+
+/* Formulario */
+form { display: grid; gap: 10px; }
+label { display: grid; gap: 3px; font-size: .8rem; font-weight: bold; color: var(--azul); }
+.casilla { display: flex; gap: 6px; font-weight: normal; color: #222; }
+select, input[type=date], input[type=time] { padding: 8px; border: 1px solid #bbb; border-radius: 8px; }
+button { padding: 10px; background: var(--rojo); color: white; border: 0; border-radius: 8px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+
+/* Resultado */
+.resumen { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid #ddd; font-size: .75rem; color: var(--gris); }
+.resumen strong { display: block; font-size: 1.3rem; color: var(--azul); }
+.tramo { border-left: 7px solid; padding-left: 10px; margin: 10px 0; }
+.tramo h3 { margin: 0; font-size: .95rem; }
+.tramo ol { margin: 4px 0; padding-left: 20px; font-size: .85rem; }
+.transbordo { margin: 8px 0; padding: 6px 10px; background: #f4f4f4; border-radius: 8px; font-size: .85rem; color: #7a4b00; font-weight: 600; }
+.aviso, .error { padding: 7px 10px; margin: 8px 0; border-radius: 8px; font-size: .82rem; background: #fff3cd; }
+.error { background: #fde2e2; }
+.pequeno, small { font-size: .78rem; color: var(--gris); }
