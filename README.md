@@ -6,10 +6,10 @@ Práctica de Inteligencia Artificial (GCDIA, UPM) 2026-27, grupo 8. App web (Fla
 ```
 git clone https://github.com/alvaromrtnnn/metrorrey-astar-grupo8.git
 cd metrorrey-astar-grupo8
-python -m venv .venv
+python -m venv .venv          # En Windows, si python no se reconoce, usa py
 .venv\Scripts\activate        # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-python app.py                 # http://127.0.0.1:5000
+python app.py                 # http://127.0.0.1:5000 # En Windows, si python no se reconoce, usa py
 ```
 
 ## Idea del modelo
