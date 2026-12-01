@@ -49,7 +49,6 @@ def index():
                 elif r is None:
                     error = "No hay servicio para ese trayecto a esa hora."
                 else:
-                    r["t0"] = t0
                     r["lluvia"] = kw["lluvia"]
                     # tramos de tren de la ruta, para dibujarlos en el mapa
                     trazos = [dict(linea=x["linea"], color=m.LINEAS[x["linea"]]["color"],
